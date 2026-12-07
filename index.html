@@ -143,6 +143,7 @@ h1{font-size:3.4rem!important}
 }
 @media (min-width:1300px){main{max-width:1240px}}
 .st{display:block;margin-top:8px;font-style:normal;font-size:.9rem;color:#9a9aa3}
+.menu.part .st{color:#ffb74d}
 .menu.done .st{color:#3ecf80;text-shadow:0 0 8px rgba(62,207,128,.6)}
 .menu.done,#mgrid .menu.done,#topg .menu.done{border-color:#2ecc71;box-shadow:0 0 16px 2px rgba(46,204,113,.5),inset 0 0 12px rgba(46,204,113,.18)}
 </style>
@@ -309,9 +310,9 @@ const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+
 let cur,qs,qi,score,locked;
 const mg=$("mgrid");
 function openTheme(t){openT=t;mg.innerHTML="";$("sst").textContent=t.name+" – välj en ordlista.";t.sets.forEach((s,i,arr)=>{const b=document.createElement("button");b.className="menu"+(i==arr.length-1?" all":"");
-const bs=getB("q:"+s.id);b.innerHTML="<b>"+s.name+"</b><span>"+s.items.length+" ord</span><em class='st'>"+(bs!==null?"✓ Klar · bäst "+bs+"/"+s.items.length:"○ Ej gjord")+"</em>";if(bs!==null)b.classList.add("done");
+const bs=getB("q:"+s.id),full=bs!==null&&+bs==s.items.length;b.innerHTML="<b>"+s.name+"</b><span>"+s.items.length+" ord</span><em class='st'>"+(full?"✓ Klar · "+bs+"/"+s.items.length:bs!==null?"◐ Inte helt klar · bäst "+bs+"/"+s.items.length:"○ Ej gjord")+"</em>";if(full)b.classList.add("done");else if(bs!==null)b.classList.add("part");
 b.onclick=()=>start(s);mg.appendChild(b)});$("topg").classList.add("hide");$("sub").classList.remove("hide")}
-THEMES.forEach(t=>{const b=document.createElement("button");b.className="menu";const dn=t.sets.filter(s=>getB("q:"+s.id)!==null).length;b.innerHTML="<b>"+t.name+"</b><span>"+t.sets.length+" listor</span><em class='st'>"+dn+" av "+t.sets.length+" klara</em>";if(dn==t.sets.length)b.classList.add("done");b.onclick=()=>openTheme(t);$("topg").appendChild(b)});
+THEMES.forEach(t=>{const b=document.createElement("button");b.className="menu";const dn=t.sets.filter(s=>getB("q:"+s.id)!==null&&+getB("q:"+s.id)==s.items.length).length;b.innerHTML="<b>"+t.name+"</b><span>"+t.sets.length+" listor</span><em class='st'>"+dn+" av "+t.sets.length+" klara</em>";if(dn==t.sets.length)b.classList.add("done");b.onclick=()=>openTheme(t);$("topg").appendChild(b)});
 
 $("sb").onclick=()=>location.reload();
 function show(id){["menu","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!=id))}
