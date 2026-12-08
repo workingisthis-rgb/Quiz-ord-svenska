@@ -340,7 +340,7 @@ function finish(){show("result");const n=qs.length,all=score==n;const bk=getB("q
 $("em").textContent=all?"🎉":"👻";
 $("rt").textContent=all?"Bra jobbat! Du svarade rätt på allt!":"Bra försök!";
 $("rs").textContent=score+" av "+n;
-$("rm").textContent=all?"Alla svar var rätt. Du är en riktig skräckexpert!":"Du hade "+score+" rätt av "+n+" frågor.\nVill du försöka igen?";
+$("rm").textContent=all?"Alla svar var rätt. Du kan alla dessa ord!":"Du hade "+score+" rätt av "+n+" frågor.\nVill du försöka igen?";
 $("again").textContent=all?"Spela igen":"Ja, börja om";
 if(all)fireworks()}
 $("again").onclick=()=>start(cur);
