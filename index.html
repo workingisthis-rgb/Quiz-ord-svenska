@@ -48,8 +48,6 @@ p.sub{color:var(--mut);margin:0 0 18px}
 .next{display:block;width:100%;background:linear-gradient(90deg,#ff3d77,#8a4dff);box-shadow:0 8px 20px -8px #ff3d77;color:#fff;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;cursor:pointer;margin-top:6px}
 .res{text-align:center;padding-top:30px}
 .res .big{font-size:4.5rem;font-weight:800;margin:14px 0;color:#b6ff00;text-shadow:0 0 12px #b6ff00,0 0 36px #7dff00;letter-spacing:2px}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-#fw{background:rgba(8,4,24,.72)}
 .hide{display:none}
 /* calmer theme */
 body{background:radial-gradient(circle at 50% 0%,rgba(120,50,20,.22),transparent 55%),var(--bg);background-attachment:fixed}
@@ -176,7 +174,6 @@ h1{font-size:3.4rem!important}
 </section>
 </main>
 <div class="spider"><i></i><span>🕷️</span></div>
-<canvas id="fw" class="hide"></canvas>
 <script>
 const W=[
 ["bulta","Att slå hårt och tungt flera gånger, till exempel på en dörr."],
@@ -342,27 +339,15 @@ $("rt").textContent=all?"Bra jobbat! Du svarade rätt på allt!":"Bra försök!"
 $("rs").textContent=score+" av "+n;
 $("rm").textContent=all?"Alla svar var rätt. Du kan alla dessa ord!":"Du hade "+score+" rätt av "+n+" frågor.\nVill du försöka igen?";
 $("again").textContent=all?"Spela igen":"Ja, börja om";
-if(all)fireworks()}
+}
 $("again").onclick=()=>start(cur);
-$("home").onclick=()=>{stopFw();show("menu");openTheme(openT)};
+$("home").onclick=()=>{show("menu");openTheme(openT)};
 $("bk").onclick=()=>{show("menu");openTheme(openT)};
 (function(){let s="";const R=300,n=7,pt=(a,r)=>[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)];
 for(let i=0;i<n;i++){const p=pt(i/(n-1)*Math.PI/2,R);s+="M0 0L"+p[0]+" "+p[1]}
 for(let r=50;r<=R;r+=50)for(let i=0;i<n-1;i++){const a=i/(n-1)*Math.PI/2,b=(i+1)/(n-1)*Math.PI/2,p=pt(a,r),q=pt(b,r),c=pt((a+b)/2,r*.82);s+="M"+p[0]+" "+p[1]+"Q"+c[0]+" "+c[1]+" "+q[0]+" "+q[1]}
 const svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'><path d='"+s+"' fill='none' stroke='%23d8d8e0' stroke-width='1.2' stroke-linecap='round'/></svg>";
 document.documentElement.style.setProperty("--web",'url("data:image/svg+xml,'+svg.replace(/</g,"%3C").replace(/>/g,"%3E")+'")')})();
-const cv=$("fw"),cx=cv.getContext("2d");let P=[],raf=0,tm=0;
-function stopFw(){cancelAnimationFrame(raf);clearInterval(tm);P=[];cv.classList.add("hide")}
-function burst(x,y){const h=Math.random()*360;for(let i=0;i<140;i++){const a=Math.random()*6.283,s=Math.random()*7+2;
-P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:"hsl("+(h+Math.random()*40)+",100%,68%)"})}}
-function fireworks(){cv.width=innerWidth;cv.height=innerHeight;cv.classList.remove("hide");
-let n=0;const go=()=>{burst(Math.random()*cv.width*.8+cv.width*.1,Math.random()*cv.height*.5+40)};
-go();tm=setInterval(()=>{go();if(++n>12)clearInterval(tm)},450);
-const loop=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.globalCompositeOperation="lighter";
-P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.99;p.l-=.012;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=16;cx.beginPath();cx.arc(p.x,p.y,3.6,0,6.283);cx.fill()});
-P=P.filter(p=>p.l>0);
-if(P.length||n<=12)raf=requestAnimationFrame(loop);else cv.classList.add("hide")};
-loop()}
 </script>
 </body>
 </html>
